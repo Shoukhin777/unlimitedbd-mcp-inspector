@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "name": "unlimitedbd-mcp-inspector",
+  "title": "UnlimitedBD MCP Inspector",
+  "summary": "Inspect a trusted local MCP stdio server using the official client, recording tool schema fingerprints and read-only declarations without invoking tools.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python",
+  "runtime": "Python 3.10+; MCP Python SDK 2.3.0",
+  "dependencies": [
+    "mcp==2.3.0"
+  ],
+  "interface": {
+    "kind": "mcp-stdio-client",
+    "example": "python server.py fixture_server.py",
+    "inputs": "Operator-specified trusted local Python MCP server script, optional explicit server arguments and bounded timeout.",
+    "outputs": "Sorted tool names, canonical SHA-256 input/output schema hashes, declared read-only/destructive hints and tool count.",
+    "limitations": "Launches only the script explicitly supplied by the operator. A subprocess is executable code and must be trusted; this is not sandboxing. Never calls tools, does not prove safety or validate actual behavior. No HTTP/remote discovery."
+  },
+  "source_files": [
+    "core.py",
+    "server.py",
+    "fixture_server.py"
+  ],
+  "test_files": [
+    "test_core.py",
+    "test_protocol.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "mcp",
+    "model-context-protocol",
+    "compatibility",
+    "schema",
+    "testing",
+    "developer-tools",
+    "python",
+    "unlimitedbd-labs",
+    "automation",
+    "open-source"
+  ],
+  "hashtags": [
+    "#Mcp",
+    "#ModelContextProtocol",
+    "#Compatibility",
+    "#Schema",
+    "#Testing",
+    "#DeveloperTools",
+    "#Python",
+    "#UnlimitedbdLabs",
+    "#Automation",
+    "#OpenSource"
+  ],
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  },
+  "discovery_text": "Inspect a trusted local MCP stdio server using the official client, recording tool schema fingerprints and read-only declarations without invoking tools. Inputs: Operator-specified trusted local Python MCP server script, optional explicit server arguments and bounded timeout. Outputs: Sorted tool names, canonical SHA-256 input/output schema hashes, declared read-only/destructive hints and tool count. Limits: Launches only the script explicitly supplied by the operator. A subprocess is executable code and must be trusted; this is not sandboxing. Never calls tools, does not prove safety or validate actual behavior. No HTTP/remote discovery.",
+  "bundled_original_sources": [],
+  "metadata_format": "Custom discovery metadata; not execution authorization."
+}

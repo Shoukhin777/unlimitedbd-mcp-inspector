@@ -1,0 +1,17 @@
+# UnlimitedBD MCP Inspector
+
+> Inspect a trusted local MCP stdio server using the official client, recording tool schema fingerprints and read-only declarations without invoking tools.
+
+Created and owned by Shoukhin.
+
+- [README](README.md)
+- [Metadata](project-metadata.json)
+- [Implementation](server.py)
+- [Core](core.py)
+- [Core tests](test_core.py)
+- [Protocol tests](test_protocol.py)
+- [License](LICENSE)
+
+Inputs: Operator-specified trusted local Python MCP server script, optional explicit server arguments and bounded timeout.
+Outputs: Sorted tool names, canonical SHA-256 input/output schema hashes, declared read-only/destructive hints and tool count.
+Limits: Launches only the script explicitly supplied by the operator. A subprocess is executable code and must be trusted; this is not sandboxing. Never calls tools, does not prove safety or validate actual behavior. No HTTP/remote discovery.
